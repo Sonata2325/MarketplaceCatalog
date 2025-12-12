@@ -1,0 +1,29 @@
+/* Animations and effect utilities (2025 design system) */
+@layer utilities {
+  .animate-fade-up { animation: fade-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-bounce-soft { animation: bounce-soft 1.6s ease-in-out infinite; }
+  .animate-zoom-in { animation: zoom-in 400ms ease-out both; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes zoom-in {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Ripple effect helper */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-container .ripple { position: absolute; border-radius: 9999px; transform: scale(0); opacity: 0.4; pointer-events: none; background: currentColor; animation: ripple 600ms ease-out; }
+
+@keyframes ripple {
+  to { transform: scale(12); opacity: 0; }
+}

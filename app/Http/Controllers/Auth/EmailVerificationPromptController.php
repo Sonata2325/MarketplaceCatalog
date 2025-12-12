@@ -12,10 +12,12 @@ class EmailVerificationPromptController extends Controller
     /**
      * Display the email verification prompt.
      */
-    public function __invoke(Request $request): RedirectResponse|View
+    public function __invoke(Request $request, \App\Services\AuthRedirectService $redirects): RedirectResponse|View
     {
-        return $request->user()->hasVerifiedEmail()
-                    ? redirect()->intended(route('dashboard', absolute: false))
-                    : view('auth.verify-email');
+        if ($request->user()->hasVerifiedEmail()) {
+            $target = $redirects->targetRoute($request->user());
+            return redirect()->intended($target);
+        }
+        return view('auth.verify-email');
     }
 }
